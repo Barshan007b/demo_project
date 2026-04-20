@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Scanner | TruthLens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blob blob-1"></div>
+    <div class="background-blob blob-2"></div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>TruthLens</h1>
+            </div>
+            <p>WhatsApp Deepfake Scanner</p>
+        </header>
+
+        <main>
+            <div class="upload-section glass-panel" id="drop-zone">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="upload-content">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <h2>Upload or Drag Image Here</h2>
+                    <p>Supported formats: JPG, PNG, WEBP</p>
+                    <button class="btn-primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                </div>
+            </div>
+
+            <div class="loading-section hidden" id="loading-state">
+                <div class="spinner"></div>
+                <p>Analyzing pixels, detecting AI artifacts...</p>
+            </div>
+
+            <div class="result-section hidden glass-panel" id="result-state">
+                <div class="result-header">
+                    <div class="confidence-ring" id="confidence-ring">
+                        <span id="confidence-score">87%</span>
+                    </div>
+                    <div class="result-text">
+                        <h2 id="result-title">Likely AI-Generated</h2>
+                        <p id="result-description">No face swap detected.</p>
+                    </div>
+                </div>
+                
+                <div class="image-preview">
+                    <img id="preview-img" src="" alt="Scanned Image">
+                    <div class="scan-line"></div>
+                </div>
+                
+                <button class="btn-secondary mt-4" id="reset-btn">Scan Another Image</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
